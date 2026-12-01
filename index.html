@@ -90,11 +90,11 @@ header{
   border-bottom:3px double var(--ink);
 }
 .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:16px}
-.brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:14px;color:var(--ink)}
 .brand:hover{text-decoration:none}
-.brand .rosette{width:38px;height:38px;flex:0 0 auto}
-.brand-name{font-family:var(--font-type);font-weight:700;font-size:1.06rem;letter-spacing:.02em;line-height:1.15}
-.brand-sub{font-family:var(--font-type);font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-faint)}
+.brand .rosette{width:44px;height:44px;flex:0 0 auto}
+.brand-name{font-family:var(--font-type);font-weight:700;font-size:1.42rem;letter-spacing:.01em;line-height:1.1;display:block}
+.brand-sub{display:block;font-family:var(--font-type);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px}
 .nav-links{display:flex;gap:22px;list-style:none;align-items:center}
 .nav-links a{
   font-family:var(--font-type);font-weight:700;
@@ -106,13 +106,18 @@ header{
 
 /* ---------- Hero ---------- */
 .hero{padding:64px 0 48px}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center}
+/* hero gets a slightly wider canvas so the stele can breathe */
+.hero .wrap{max-width:1150px}
+.hero-grid{display:grid;grid-template-columns:1.08fr 1fr;gap:48px;align-items:center}
 h1{
   font-family:var(--font-type);font-weight:700;color:var(--ink);
-  font-size:clamp(2.1rem,4.8vw,3.4rem);line-height:1.14;margin:24px 0 18px;
-  letter-spacing:-.012em;min-height:2.3em;
+  font-size:clamp(1.32rem,2.6vw,1.95rem);line-height:1.42;margin:24px 0 10px;
+  letter-spacing:-.004em;min-height:5.9em;
 }
-h1 em{font-style:normal;color:var(--ribbon);border-bottom:3px double var(--ribbon)}
+h1 em{
+  font-family:var(--font-accent);font-style:italic;font-weight:400;
+  color:var(--ribbon);font-size:1.2em;letter-spacing:.002em;
+}
 /* Blinking typewriter cursor */
 .cursor{display:inline-block;width:.55em;height:1em;background:var(--ink);vertical-align:-.12em;margin-left:3px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -137,9 +142,10 @@ h1 em{font-style:normal;color:var(--ribbon);border-bottom:3px double var(--ribbo
 /* Khachkar stele — now an ink stamp on paper */
 .stele-frame{
   background:var(--sheet);
-  border:2px solid var(--ink);border-radius:4px;padding:16px;
+  border:2px solid var(--ink);border-radius:4px;padding:14px;
   box-shadow:var(--shadow);position:relative;transform:rotate(.6deg);
 }
+.stele-frame > svg{width:100%;height:auto;display:block}
 .stele-frame::before{ /* tape strip */
   content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-2deg);
   width:110px;height:24px;background:rgba(214,201,168,.75);
@@ -231,7 +237,7 @@ footer{background:var(--ink);color:#b9ad93;margin-top:20px}
 @media (max-width:900px){
   .hero-grid{grid-template-columns:1fr;gap:40px}
   .chapters{grid-template-columns:repeat(2,1fr)}
-  .stele-frame{max-width:420px;margin:0 auto}
+  .stele-frame{max-width:480px;margin:0 auto}
 }
 @media (max-width:640px){
   body{font-size:16px}
@@ -274,7 +280,7 @@ footer{background:var(--ink);color:#b9ad93;margin-top:20px}
         </g>
       </svg>
       <span>
-        <span class="brand-name">NINOWORTIK</span><br>
+        <span class="brand-name">NINOWORTIK</span>
         <span class="brand-sub">Personal BLog</span>
       </span>
     </a>
@@ -292,8 +298,8 @@ footer{background:var(--ink);color:#b9ad93;margin-top:20px}
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <!-- ✏️ EDIT: your site title (typed out live by JavaScript) -->
-        <h1 aria-label="Stone, Script and Becoming">
+        <!-- ✏️ EDIT: hero quote — typed out live, line 1 in ink, line 2 in italic red -->
+        <h1 aria-label="As many languages you know, as many times you are a human being">
           <span id="typedLine1"></span><br>
           <em id="typedLine2"></em><span class="cursor" aria-hidden="true"></span>
         </h1>
@@ -307,9 +313,9 @@ footer{background:var(--ink);color:#b9ad93;margin-top:20px}
         </div>
       </div>
 
-      <!-- Khachkar stele illustration — ink stamp style -->
-      <figure class="stele-frame" aria-label="Illustration of an Armenian khachkar cross-stone">
-        <svg viewBox="0 0 360 470" role="img" aria-label="Khachkar cross-stone with rosette and interlace">
+      <!-- Mountain illustration — ink stamp style -->
+      <figure class="stele-frame" aria-label="Illustration of a mountain range">
+        <svg viewBox="0 0 360 470" role="img" aria-label="Twin-peak mountain range with a sun rosette, drawn as an ink stamp">
           <defs>
             <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0"/></filter>
           </defs>
@@ -337,12 +343,17 @@ footer{background:var(--ink);color:#b9ad93;margin-top:20px}
               <path d="M180 44 V34 M180 162 V152 M126 98 H116 M244 98 H234 M142 60 L135 53 M218 136 L225 143 M218 60 L225 53 M142 136 L135 143"/>
             </g>
           </g>
-          <!-- Central cross -->
-          <g fill="#a33327" stroke="#1c1a17" stroke-width="2">
-            <path d="M170 168 H190 V218 H238 V238 H190 V330 H170 V238 H122 V218 H170 Z"/>
-          </g>
-          <circle cx="180" cy="228" r="12" fill="#fffdf4" stroke="#1c1a17" stroke-width="1.8"/>
-          <circle cx="180" cy="228" r="4" fill="#1c1a17"/>
+          <!-- Mountain range — drawn as an ink stamp in the khachkar frame -->
+          <defs><clipPath id="mtn"><path d="M38 330 L150 172 L188 232 L238 200 L322 330 Z"/></clipPath></defs>
+          <g fill="none" stroke="#1c1a17" stroke-width="1.2" opacity=".5"><path d="M40 330 H320"/></g>
+          <path d="M40 330 L58 266 L74 288 L90 252 L106 290 L120 270 L134 330 Z M226 330 L244 274 L260 296 L276 260 L292 298 L306 276 L322 298 L326 330 Z" fill="#e8dcc0" stroke="#1c1a17" stroke-width="1.1" opacity=".9" stroke-linejoin="round"/>
+          <path d="M38 330 L150 172 L188 232 L238 200 L322 330 Z" fill="#fffdf4" stroke="#1c1a17" stroke-width="2.2" stroke-linejoin="round"/>
+          <g fill="#fffdf4" stroke="#1c1a17" stroke-width="1.6" stroke-linejoin="round"><path d="M116 226 L150 172 L184 226 L172 206 L162 219 L150 197 L138 218 L128 204 Z"/><path d="M194 232 L238 200 L258 232 L248 214 L238 226 L229 210 L219 224 L207 213 Z"/></g>
+          <path d="M188 232 L238 200 L322 330 L218 330 Z" fill="#ece0c2" opacity=".7"/>
+          <g clip-path="url(#mtn)" fill="none" stroke="#1c1a17" stroke-width="1.1" opacity=".5"><path d="M188 236 L218 330"/><path d="M238 204 L272 330"/><path d="M248 296 q22 -6 44 0"/><path d="M262 314 q20 -5 40 0"/></g>
+          <g fill="none" stroke="#1c1a17" stroke-width="1" opacity=".35"><path d="M120 268 L112 300"/><path d="M132 282 L126 306"/><path d="M88 300 L82 322"/></g>
+          <g fill="none" stroke="#1c1a17" stroke-width="1.1" opacity=".45"><path d="M46 344 q28 -8 56 0 t56 0 t56 0 t56 0"/><path d="M58 355 q26 -7 52 0 t52 0 t52 0 t52 0"/></g>
+          <g fill="none" stroke="#a33327" stroke-width="1.5" stroke-linecap="round"><path d="M232 132 q8 -8 15 0 q7 -8 15 0"/><path d="M266 114 q6 -7 12 0 q6 -7 12 0"/></g>
           <!-- Corner knots -->
           <g stroke="#1c1a17" fill="none" stroke-width="1.6">
             <g transform="translate(62,62)"><path d="M0 -14 L14 0 L0 14 L-14 0 Z"/><path d="M-7 0 H7 M0 -7 V7"/></g>
@@ -361,7 +372,7 @@ footer{background:var(--ink);color:#b9ad93;margin-top:20px}
             </g>
           </g>
         </svg>
-        <figcaption class="stele-caption">fig. 1 — <span class="ar">խաչքար</span></figcaption>
+        <figcaption class="stele-caption">fig. 1 — <span class="ar">լեռներ</span></figcaption>
       </figure>
     </div>
   </div>
@@ -494,15 +505,15 @@ footer{background:var(--ink);color:#b9ad93;margin-top:20px}
       <a href="#about">About</a>
       <a href="#articles">Articles</a>
     </nav>
-    <small>© <span id="year"></span>NINOWORTIK</span></small>
+    <small>© <span id="year"></span> NINOWORTIK</small>
   </div>
 </footer>
 
 <script>
 /* ===== Typewriter hero title ===== */
 (function typeTitle(){
-  const line1 = "Stone, Script";
-  const line2 = "& Becoming";
+  const line1 = "As many languages you know,";
+  const line2 = "as many times you are a human being.";
   const el1 = document.getElementById('typedLine1');
   const el2 = document.getElementById('typedLine2');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -510,11 +521,11 @@ footer{background:var(--ink);color:#b9ad93;margin-top:20px}
 
   let i = 0, j = 0;
   function typeLine1(){
-    if (i <= line1.length) { el1.textContent = line1.slice(0, i++); setTimeout(typeLine1, 55 + Math.random() * 70); }
-    else setTimeout(typeLine2, 220);
+    if (i <= line1.length) { el1.textContent = line1.slice(0, i++); setTimeout(typeLine1, 22 + Math.random() * 26); }
+    else setTimeout(typeLine2, 160);
   }
   function typeLine2(){
-    if (j <= line2.length) { el2.textContent = line2.slice(0, j++); setTimeout(typeLine2, 55 + Math.random() * 70); }
+    if (j <= line2.length) { el2.textContent = line2.slice(0, j++); setTimeout(typeLine2, 22 + Math.random() * 26); }
   }
   typeLine1();
 })();
@@ -539,6 +550,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 </script>
 
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a63164edd9701a15',t:'MTc5NjEyMDc5Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63164edd9701a15',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a631c5a48b15d3eb',t:'MTc5NjEyNDc1NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a631c5a48b15d3eb',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
